@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_aliyun_oss_config_list" model="ir.ui.view">
+        <field name="name">aliyun.oss.config.list</field>
+        <field name="model">aliyun.oss.config</field>
+        <field name="arch" type="xml">
+            <list string="OSS Config">
+                <field name="name"/>
+                <field name="endpoint"/>
+                <field name="bucket_name"/>
+                <field name="is_active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_aliyun_oss_config_form" model="ir.ui.view">
+        <field name="name">aliyun.oss.config.form</field>
+        <field name="model">aliyun.oss.config</field>
+        <field name="arch" type="xml">
+            <form string="OSS Config">
+                <header>
+                    <button name="action_test_connection" type="object" string="测试连接" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="endpoint" placeholder="oss-cn-shanghai.aliyuncs.com"/>
+                            <field name="bucket_name"/>
+                        </group>
+                        <group>
+                            <field name="access_key_id"/>
+                            <field name="access_key_secret" password="True"/>
+                            <field name="is_active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_aliyun_oss_config" model="ir.actions.act_window">
+        <field name="name">阿里云 OSS 配置</field>
+        <field name="res_model">aliyun.oss.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_oss_config_root" name="OSS 存储配置" 
+              parent="base.menu_custom" 
+              action="action_aliyun_oss_config" 
+              sequence="100"/>
+</odoo>
